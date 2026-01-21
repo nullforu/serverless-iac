@@ -31,17 +31,11 @@ variable "cors_allow_origins" {
 variable "cors_allow_headers" {
   description = "CORS allow headers for API Gateway."
   type        = list(string)
-  default     = ["content-type", "authorization"]
+  default     = ["content-type"]
 }
 
 variable "cors_allow_methods" {
   description = "CORS allow methods for API Gateway."
   type        = list(string)
   default     = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
-}
-
-variable "create_cognito_domain" {
-  description = "Whether to create a Cognito hosted UI domain (useful for hosted UI auth flows). Domain will be unique with random suffix."
-  type        = bool
-  default     = true
 }

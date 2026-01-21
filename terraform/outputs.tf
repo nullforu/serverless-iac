@@ -18,21 +18,6 @@ output "dynamodb_table_name" {
   value       = module.dynamodb.table_name
 }
 
-output "cognito_user_pool_id" {
-  description = "Cognito User Pool ID"
-  value       = module.cognito.user_pool_id
-}
-
-output "cognito_user_pool_client_id" {
-  description = "Cognito User Pool App Client ID"
-  value       = module.cognito.user_pool_client_id
-}
-
-output "cognito_issuer" {
-  description = "Cognito issuer URL (for JWT validation)"
-  value       = module.cognito.user_pool_issuer
-}
-
 output "frontend_bucket_name" {
   description = "S3 bucket for frontend assets"
   value       = module.frontend.bucket_name
@@ -54,11 +39,6 @@ output "name_prefix" {
   value       = local.name_prefix
 }
 
-
-output "cognito_user_pool_domain" {
-  description = "Cognito hosted UI domain (if created)"
-  value       = module.cognito.user_pool_domain
-}
 
 
 output "lambda_functions" {

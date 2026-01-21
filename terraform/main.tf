@@ -53,14 +53,6 @@ module "dynamodb" {
   tags         = local.common_tags
 }
 
-module "cognito" {
-  source                 = "./modules/cognito"
-  name_prefix            = local.name_prefix
-  tags                   = local.common_tags
-  create_userpool_domain = var.create_cognito_domain
-  aws_region             = var.aws_region
-}
-
 module "lambda_api" {
   source      = "./modules/lambda"
   name_prefix = local.name_prefix
@@ -73,14 +65,11 @@ module "lambda_api" {
   source_dir = "${path.module}/../lambda"
 
   functions = {
-    list_posts       = "handlers/listPosts.handler"
-    get_post         = "handlers/getPost.handler"
-    create_post_anon = "handlers/createPostAnon.handler"
-    create_post_auth = "handlers/createPostAuth.handler"
-    update_post_anon = "handlers/updatePostAnon.handler"
-    update_post_auth = "handlers/updatePostAuth.handler"
-    delete_post_anon = "handlers/deletePostAnon.handler"
-    delete_post_auth = "handlers/deletePostAuth.handler"
+    list_posts  = "handlers/listPosts.handler"
+    get_post    = "handlers/getPost.handler"
+    create_post = "handlers/createPost.handler"
+    update_post = "handlers/updatePost.handler"
+    delete_post = "handlers/deletePost.handler"
   }
 }
 
@@ -96,10 +85,6 @@ module "apigw" {
   cors_allow_origins = var.cors_allow_origins
   cors_allow_headers = var.cors_allow_headers
   cors_allow_methods = var.cors_allow_methods
-
-  cognito_user_pool_id        = module.cognito.user_pool_id
-  cognito_user_pool_client_id = module.cognito.user_pool_client_id
-  cognito_user_pool_issuer    = module.cognito.user_pool_issuer
 }
 
 module "frontend" {

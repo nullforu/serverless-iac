@@ -10,4 +10,3 @@ tags = {
 }
 
 cors_allow_origins = ["*"]
-create_cognito_domain = true

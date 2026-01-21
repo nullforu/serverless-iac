@@ -12,29 +12,13 @@ resource "aws_apigatewayv2_api" "this" {
   tags = var.tags
 }
 
-resource "aws_apigatewayv2_authorizer" "jwt" {
-  name             = "${var.name_prefix}-jwt"
-  api_id           = aws_apigatewayv2_api.this.id
-  authorizer_type  = "JWT"
-  identity_sources = ["$request.header.Authorization"]
-
-  jwt_configuration {
-    audience = [var.cognito_user_pool_client_id]
-    issuer   = var.cognito_user_pool_issuer
-  }
-}
-
 locals {
   routes = {
-    "GET /posts"              = { lambda_key = "list_posts",       auth = false }
-    "GET /posts/{id}"         = { lambda_key = "get_post",         auth = false }
-    "POST /posts"             = { lambda_key = "create_post_anon", auth = false }
-    "PUT /posts/{id}"         = { lambda_key = "update_post_anon", auth = false }
-    "DELETE /posts/{id}"      = { lambda_key = "delete_post_anon", auth = false }
-
-    "POST /posts/auth"        = { lambda_key = "create_post_auth", auth = true }
-    "PUT /posts/{id}/auth"    = { lambda_key = "update_post_auth", auth = true }
-    "DELETE /posts/{id}/auth" = { lambda_key = "delete_post_auth", auth = true }
+    "GET /posts"         = { lambda_key = "list_posts" }
+    "GET /posts/{id}"    = { lambda_key = "get_post" }
+    "POST /posts"        = { lambda_key = "create_post" }
+    "PUT /posts/{id}"    = { lambda_key = "update_post" }
+    "DELETE /posts/{id}" = { lambda_key = "delete_post" }
   }
 
   lambda_keys = toset([for _, v in local.routes : v.lambda_key])
@@ -56,9 +40,6 @@ resource "aws_apigatewayv2_route" "this" {
   api_id    = aws_apigatewayv2_api.this.id
   route_key = each.key
   target    = "integrations/${aws_apigatewayv2_integration.lambda[each.value.lambda_key].id}"
-
-  authorization_type = each.value.auth ? "JWT" : "NONE"
-  authorizer_id      = each.value.auth ? aws_apigatewayv2_authorizer.jwt.id : null
 }
 
 resource "aws_apigatewayv2_stage" "this" {

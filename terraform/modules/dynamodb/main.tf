@@ -15,7 +15,6 @@ resource "aws_dynamodb_table" "this" {
     type = "S"
   }
 
-  # GSI for listing posts by createdAt
   attribute {
     name = "gsi1pk"
     type = "S"

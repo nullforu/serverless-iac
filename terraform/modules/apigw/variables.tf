@@ -28,26 +28,11 @@ variable "cors_allow_origins" {
 variable "cors_allow_headers" {
   type        = list(string)
   description = "CORS allow headers"
-  default     = ["content-type", "authorization"]
+  default     = ["content-type"]
 }
 
 variable "cors_allow_methods" {
   type        = list(string)
   description = "CORS allow methods"
   default     = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
-}
-
-variable "cognito_user_pool_id" {
-  type        = string
-  description = "Cognito user pool id"
-}
-
-variable "cognito_user_pool_client_id" {
-  type        = string
-  description = "Cognito app client id"
-}
-
-variable "cognito_user_pool_issuer" {
-  type        = string
-  description = "Cognito issuer url"
 }
