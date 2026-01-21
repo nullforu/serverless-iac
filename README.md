@@ -8,3 +8,5 @@ cp terraform/env/terraform.tfvars.example terraform/env/terraform.tfvars # Creat
 terraform init
 terraform apply -var-file=terraform/env/terraform.tfvars --auto-approve
 ```
+
+![architecture](./assets/diagram.png)
