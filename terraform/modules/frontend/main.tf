@@ -84,7 +84,7 @@ resource "aws_cloudfront_distribution" "this" {
 
 data "aws_iam_policy_document" "bucket_policy" {
   statement {
-    sid = "AllowCloudFrontServicePrincipalReadOnly"
+    sid    = "AllowCloudFrontServicePrincipalReadOnly"
     effect = "Allow"
 
     principals {
