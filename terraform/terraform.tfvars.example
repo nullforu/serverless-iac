@@ -1,0 +1,13 @@
+aws_region = "ap-northeast-2"
+
+project_name = "null4u-serverless"
+
+frontend_bucket_base_name = "null4u-frontend"
+
+tags = {
+  Owner = "null4u"
+  Env   = "dev"
+}
+
+cors_allow_origins = ["*"]
+create_cognito_domain = true
