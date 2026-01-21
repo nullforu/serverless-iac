@@ -86,3 +86,5 @@ next-env.d.ts
 .vercel
 
 public/runtime-config.js
+
+**/*-lambda.zip
